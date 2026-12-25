@@ -1,114 +1,415 @@
-/* General styles */
-body {
-    font-family: 'Arial', sans-serif;        /* Clean sans-serif font */
-    background-color: #f4f4f9;               /* Soft off-white background */
-    color: #2c3e50;                          /* Elegant dark gray text */
-    margin: 0;
-    padding: 0;
-    line-height: 1.8;                        /* Increased for better readability */
-    font-size: 16px;                         /* Comfortable base font size */
+/* ==========================================================
+   Theme: change colours and sizes here, the rest follows
+   ========================================================== */
+:root {
+    --page-bg: #eef1f5;
+    --surface: #ffffff;
+    --header-top: #e4e7eb;
+    --header-bottom: #cdd3da;
+    --ink: #2c3e50;
+    --ink-strong: #1f2d3a;
+    --ink-soft: #566573;
+    --line: #e3e8ed;
+
+    --accent: #1f6fa8;                       /* Links and highlights on white */
+    --accent-bright: #3498db;                /* Decorative bars and markers */
+    --accent-tint: #eaf3fa;                  /* Hover backgrounds */
+    --accent-on-dark: #8ccbf3;               /* Links on the dark footer */
+
+    --page-width: 1000px;
+    --radius: 14px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Header styles */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;                 /* Smooth jumps to #anchors */
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--ink);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+::selection {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+/* Visible outline for keyboard users */
+:focus-visible {
+    outline: 3px solid var(--accent-bright);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+
+/* ==========================================================
+   Header
+   ========================================================== */
 header {
-    background-color: #d3d3d3;               /* Rich dark gray header */
-    color: #303030		;                          /* Softer white text for contrast */
+    background: linear-gradient(180deg, var(--header-top), var(--header-bottom));
+    color: var(--ink-strong);
     text-align: center;
-    padding: 30px 20px;                      /* Increased padding for breathing space */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Refined shadow for depth */
+    padding: 48px 20px 88px;                 /* Extra bottom space: the content card overlaps it */
     position: relative;
 }
 
-
 .header-image {
+    width: 100%;
     max-width: 400px;
     height: auto;
     display: block;
-    margin: 0 auto 10px;
-    opacity: 0.95;              /* Slight softness */
+    margin: 0 auto 20px;
+    border-radius: 8px;
+    transition: transform 0.5s var(--ease);
 }
 
+.header-image:hover {
+    transform: scale(1.03);
+}
 
 header h1 {
-    font-size: 2.5em;                        /* Slightly reduced for balance */
+    font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
     margin: 0;
-    letter-spacing: 1px;                     /* Spacing for a sleek look */
-    text-transform: uppercase;               /* Uppercase for a bold statement */
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-wrap: balance;                      /* Avoids a lonely last word */
 }
 
-/* Main content styles */
+header p {
+    margin: 12px 0 0;
+    color: #42505d;
+}
+
+header a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+
+/* ==========================================================
+   Main content
+   ========================================================== */
 main {
-    max-width: 1200px;                       /* Restrained width for readability */
-    margin: 40px auto;                       /* Ample spacing around content */
-    padding: 30px;
-    background-color: #ffffff;               /* Crisp white background */
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); /* Subtle shadow for modern effect */
-    border-radius: 12px;                     /* Slightly more pronounced rounding */
-    transition: all 0.3s ease;               /* Smooth transitions for interaction */
+    width: min(100% - 32px, var(--page-width));
+    margin: -48px auto 56px;                 /* Pulls the card up over the header */
+    padding: clamp(24px, 5vw, 56px);
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 4px rgba(31, 45, 58, 0.05), 0 12px 32px rgba(31, 45, 58, 0.10);
+    position: relative;
+    transition: box-shadow 0.4s var(--ease);
 }
 
 main:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
+    box-shadow: 0 2px 4px rgba(31, 45, 58, 0.06), 0 18px 48px rgba(31, 45, 58, 0.15);
+}
+
+main > :first-child { margin-top: 0; }
+main > :last-child  { margin-bottom: 0; }
+
+main img {
+    max-width: 100%;
+    height: auto;
+}
+
+h2,
+h3 {
+    color: var(--ink-strong);
+    line-height: 1.3;
+    text-wrap: balance;
+    scroll-margin-top: 24px;
 }
 
 h2 {
-    font-size: 2em;
-    color: #2c3e50;                          /* Consistent dark gray */
-    margin-bottom: 15px;
-    border-bottom: 2px solid #ecf0f1;        /* Underline for section clarity */
-    padding-bottom: 10px;
+    font-size: 1.7em;
+    margin: 1.8em 0 0.7em;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--line);
+    position: relative;
+}
+
+/* Short blue bar on the underline, grows across on hover */
+h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-bright);
+    transform: scaleX(0.08);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease);
+}
+
+h2:hover::after,
+h2:target::after {
+    transform: scaleX(1);
+}
+
+h2.text-center::after,
+.text-center h2::after {
+    transform-origin: center;
 }
 
 h3 {
-    font-size: 1.75em;
-    color: #34495e;
-    margin-top: 20px;
-    margin-bottom: 10px;
+    font-size: 1.25em;
+    margin: 1.6em 0 0.5em;
 }
 
+
+/* Links */
+main a {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgba(31, 111, 168, 0.35);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color 0.2s, text-decoration-color 0.2s, text-underline-offset 0.2s var(--ease);
+}
+
+main a:hover {
+    color: #15527e;
+    text-decoration-color: currentColor;
+    text-underline-offset: 6px;
+}
+
+main a:active {
+    color: var(--ink-strong);
+}
+
+
+/* Lists */
 ul {
-    padding-left: 30px;                      /* Aligned for better readability */
-    list-style-type: disc;                   /* Classic list styling */
+    padding-left: 24px;
+    list-style-type: disc;
 }
 
 li {
-    margin-bottom: 10px;
-    color: #2c3e50;
+    margin-bottom: 4px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
 }
 
-/* Footer styles */
+li::marker {
+    color: var(--accent-bright);
+}
+
+/* Only items that contain a link light up, so plain text never looks clickable */
+main li:has(a):not(:has(li)):hover {
+    background-color: var(--accent-tint);
+}
+
+
+/* ==========================================================
+   Collapsible blocks: <details><summary>Title</summary>...</details>
+   ========================================================== */
+details {
+    margin: 12px 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+}
+
+details:hover,
+details[open] {
+    border-color: #b9d6ea;
+}
+
+summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 18px;
+    border-radius: 9px;
+    color: var(--ink-strong);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary:hover {
+    background-color: var(--accent-tint);
+}
+
+/* Arrow */
+summary::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.3s var(--ease);
+}
+
+details[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+details > :not(summary) {
+    margin: 0;
+    padding: 6px 18px 16px;
+}
+
+
+/* ==========================================================
+   Footer
+   ========================================================== */
 footer {
-    background-color: #2c3e50;               /* Deep gray footer */
-    color: #ecf0f1;                          /* Contrasting soft white text */
+    background-color: var(--ink);
+    color: #ecf0f1;
     text-align: center;
-    padding: 20px 0;                         /* Balanced footer padding */
-    position: relative;
+    padding: 28px 20px;
     width: 100%;
+    position: sticky;                        /* Stays at the bottom on short pages */
+    top: 100vh;
 }
 
 footer p {
     margin: 0;
-    font-size: 0.9em;                        /* Subtle, unobtrusive footer text */
+    font-size: 0.9em;
 }
 
 footer a {
-    color: #ecf0f1;
-    text-decoration: none;
-    font-weight: bold;
-    transition: color 0.2s ease-in-out;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 4px;
+    transition: color 0.2s, text-decoration-color 0.2s;
 }
 
 footer a:hover {
-    color: #3498db;                          /* Interactive blue link hover effect */
+    color: var(--accent-on-dark);
+    text-decoration-color: currentColor;
 }
 
 
+/* ==========================================================
+   Helpers
+   ========================================================== */
 .text-center {
-    text-align: center; /* Center align text */
+    text-align: center;
 }
 
 .bold-gray-text {
-    font-weight: bold;
-    color: #4a4a4a; /* Dark gray */
-    margin: 20px 0; /* Margin for spacing */
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 20px 0;
+}
+
+
+/* ==========================================================
+   Motion: skipped for visitors who ask for reduced motion
+   ========================================================== */
+@media (prefers-reduced-motion: no-preference) {
+    main {
+        animation: rise 0.7s var(--ease) both;
+    }
+
+    /* Thin reading-progress bar along the top of the window */
+    @supports (animation-timeline: scroll()) {
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto 0;
+            height: 3px;
+            z-index: 10;
+            background-color: var(--accent-bright);
+            transform-origin: left;
+            animation: progress linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes progress {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================
+   Phones and print
+   ========================================================== */
+@media (max-width: 600px) {
+    body {
+        font-size: 16px;
+    }
+
+    header {
+        padding: 32px 16px 72px;
+    }
+
+    .header-image {
+        max-width: 260px;
+    }
+
+    main {
+        width: calc(100% - 20px);
+        margin-bottom: 32px;
+    }
+}
+
+@media print {
+    body,
+    header,
+    footer {
+        background: none;
+        color: #000000;
+    }
+
+    body::before {
+        display: none;
+    }
+
+    main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
 }
