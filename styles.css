@@ -2,25 +2,82 @@
    Theme: change colours and sizes here, the rest follows
    ========================================================== */
 :root {
-    --page-bg: #eef1f5;
-    --surface: #ffffff;
-    --header-top: #e4e7eb;
-    --header-bottom: #cdd3da;
+    color-scheme: light dark;
+
+    --page-bg: #e8ecf1;                      /* Title block and footer */
+    --surface: #ffffff;                      /* Main content */
     --ink: #2c3e50;
-    --ink-strong: #1f2d3a;
-    --ink-soft: #566573;
-    --line: #e3e8ed;
+    --ink-strong: #17222d;
+    --ink-soft: #55636f;
+    --line: #d9e0e7;
+    --leader: #9aa8b5;                       /* Dots between a title and its "PDF" label */
 
-    --accent: #1f6fa8;                       /* Links and highlights on white */
-    --accent-bright: #3498db;                /* Decorative bars and markers */
-    --accent-tint: #eaf3fa;                  /* Hover backgrounds */
-    --accent-on-dark: #8ccbf3;               /* Links on the dark footer */
+    --accent: #1f6fa8;                       /* Links */
+    --accent-strong: #134f7c;                /* Links on hover */
+    --accent-tint: #eaf3fa;                  /* Hover background of collapsible blocks */
 
-    --page-width: 1000px;
-    --radius: 14px;
-    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --serif: 'CMU Serif', 'Latin Modern Roman', 'Palatino Linotype', Palatino, Georgia, serif;
+
+    --page-width: 1040px;
+    --heading-column: 270px;                 /* Width of the left column with section titles */
+    --gutter: 24px;                          /* Smallest space at the sides of the window */
 }
 
+/* Dark version, for visitors whose device is set to dark.
+   Delete this block (and set color-scheme above to "light") to always stay light. */
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #1a232d;
+        --surface: #121920;
+        --ink: #ccd5de;
+        --ink-strong: #f0f4f8;
+        --ink-soft: #9dabb8;
+        --line: #2b3743;
+        --leader: #5d6c7a;
+        --accent: #83c1ee;
+        --accent-strong: #b5dbf7;
+        --accent-tint: #1d2a37;
+    }
+
+    .header-image {
+        filter: invert(1);                   /* The black symbol turns white */
+    }
+}
+
+
+/* ==========================================================
+   Computer Modern, the LaTeX typeface (24-29 KB per file).
+   To host the files yourself, download them next to this
+   file and shorten each url(...) to the file name.
+   ========================================================== */
+@font-face {
+    font-family: 'CMU Serif';
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@6.0.1/files/cmu-serif-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'CMU Serif';
+    font-weight: 400 500;
+    font-style: italic;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@6.0.1/files/cmu-serif-latin-500-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'CMU Serif';
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@6.0.1/files/cmu-serif-latin-700-normal.woff2') format('woff2');
+}
+
+
+/* ==========================================================
+   Base
+   ========================================================== */
 *,
 *::before,
 *::after {
@@ -28,77 +85,95 @@
 }
 
 html {
-    scroll-behavior: smooth;                 /* Smooth jumps to #anchors */
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
-    font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
     background-color: var(--page-bg);
     color: var(--ink);
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    line-height: 1.7;
-    font-size: 17px;
+    font-family: var(--serif);
+    font-size: 1.25rem;                      /* Computer Modern is light, so it runs a little large */
+    line-height: 1.55;
 }
 
 ::selection {
     background-color: var(--accent);
-    color: #ffffff;
+    color: var(--surface);
 }
 
 /* Visible outline for keyboard users */
 :focus-visible {
-    outline: 3px solid var(--accent-bright);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
 }
 
 
 /* ==========================================================
-   Header
+   Title block: symbol, title, introduction, quote
    ========================================================== */
 header {
-    background: linear-gradient(180deg, var(--header-top), var(--header-bottom));
+    padding: 40px var(--gutter) 0;
     color: var(--ink-strong);
     text-align: center;
-    padding: 48px 20px 88px;                 /* Extra bottom space: the content card overlaps it */
-    position: relative;
 }
 
+/* stack.png has wide empty margins. This trims them without editing the file:
+   aspect-ratio sets the visible window, object-position moves it up or down,
+   translate centres the letter. Remove those lines if you use another image. */
 .header-image {
-    width: 100%;
-    max-width: 400px;
-    height: auto;
     display: block;
+    width: min(100%, 440px);
+    height: auto;
     margin: 0 auto 20px;
-    border-radius: 8px;
-    transition: transform 0.5s var(--ease);
-}
-
-.header-image:hover {
-    transform: scale(1.03);
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: 50% 49%;
+    translate: -4% 0;
 }
 
 header h1 {
-    font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.6rem);
-    font-weight: 700;
-    line-height: 1.2;
     margin: 0;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
     text-wrap: balance;                      /* Avoids a lonely last word */
 }
 
 header p {
     margin: 12px 0 0;
-    color: #42505d;
+    color: var(--ink-soft);
 }
 
-header a {
-    color: inherit;
-    text-underline-offset: 4px;
+.text-center {
+    text-align: center;
+}
+
+.bold-gray-text {
+    margin: 20px 0;
+    color: var(--ink-soft);
+    font-weight: 700;
+}
+
+/* The two lines between the header and the main content */
+body > .text-center {
+    padding: 0 var(--gutter);
+}
+
+body > .text-center .bold-gray-text {
+    max-width: 44rem;
+    margin: 16px auto 0;
+    color: var(--ink);
+    font-weight: 500;
+    text-wrap: balance;
+}
+
+body > .text-center:has(+ main) {
+    padding-bottom: 48px;
 }
 
 
@@ -106,116 +181,171 @@ header a {
    Main content
    ========================================================== */
 main {
-    width: min(100% - 32px, var(--page-width));
-    margin: -48px auto 56px;                 /* Pulls the card up over the header */
-    padding: clamp(24px, 5vw, 56px);
+    padding: 0 max(var(--gutter), (100% - var(--page-width)) / 2);
     background-color: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: 0 2px 4px rgba(31, 45, 58, 0.05), 0 12px 32px rgba(31, 45, 58, 0.10);
-    position: relative;
-    transition: box-shadow 0.4s var(--ease);
 }
-
-main:hover {
-    box-shadow: 0 2px 4px rgba(31, 45, 58, 0.06), 0 18px 48px rgba(31, 45, 58, 0.15);
-}
-
-main > :first-child { margin-top: 0; }
-main > :last-child  { margin-bottom: 0; }
 
 main img {
     max-width: 100%;
     height: auto;
 }
 
+main p {
+    max-width: 65ch;
+    text-wrap: pretty;
+}
+
+section {
+    padding: 44px 0;
+}
+
+section + section {
+    border-top: 1px solid var(--line);
+}
+
+section > :first-child { margin-top: 0; }
+section > :last-child  { margin-bottom: 0; }
+
 h2,
 h3 {
     color: var(--ink-strong);
-    line-height: 1.3;
+    font-weight: 700;
+    line-height: 1.25;
     text-wrap: balance;
     scroll-margin-top: 24px;
 }
 
 h2 {
-    font-size: 1.7em;
-    margin: 1.8em 0 0.7em;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--line);
-    position: relative;
-}
-
-/* Short blue bar on the underline, grows across on hover */
-h2::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 100%;
-    height: 2px;
-    background-color: var(--accent-bright);
-    transform: scaleX(0.08);
-    transform-origin: left;
-    transition: transform 0.5s var(--ease);
-}
-
-h2:hover::after,
-h2:target::after {
-    transform: scaleX(1);
-}
-
-h2.text-center::after,
-.text-center h2::after {
-    transform-origin: center;
+    margin: 0 0 12px;
+    font-size: 1.5rem;
 }
 
 h3 {
-    font-size: 1.25em;
     margin: 1.6em 0 0.5em;
+    font-size: 1.25rem;
 }
 
+section > p {
+    margin: 0 0 16px;
+}
 
-/* Links */
-main a {
+/* The section you jumped to with a #link */
+section:target > h2,
+h2:target {
     color: var(--accent);
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: rgba(31, 111, 168, 0.35);
+}
+
+/* Wide screens: section title on the left, its content on the right */
+@media (min-width: 860px) {
+    main > section {
+        display: grid;
+        grid-template-columns: var(--heading-column) minmax(0, 1fr);
+        column-gap: 40px;
+    }
+
+    main > section > * {
+        grid-column: 2;
+    }
+
+    main > section > h2 {
+        grid-column: 1;
+        grid-row-end: span 2;
+        margin: 0;
+        line-height: 1.3;
+    }
+}
+
+
+/* ==========================================================
+   Links
+   ========================================================== */
+a {
+    color: var(--accent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    transition: color 0.2s, text-decoration-color 0.2s, text-underline-offset 0.2s var(--ease);
+    text-underline-offset: 0.2em;
 }
 
-main a:hover {
-    color: #15527e;
-    text-decoration-color: currentColor;
-    text-underline-offset: 6px;
+a:hover {
+    color: var(--accent-strong);
+    text-decoration-thickness: 2px;
 }
 
-main a:active {
-    color: var(--ink-strong);
+header a {
+    color: inherit;
 }
 
 
-/* Lists */
+/* ==========================================================
+   Lists
+   ========================================================== */
 ul {
     padding-left: 24px;
-    list-style-type: disc;
 }
 
 li {
-    margin-bottom: 4px;
-    padding: 4px 10px;
-    border-radius: 8px;
-    transition: background-color 0.2s;
+    margin-bottom: 6px;
 }
 
 li::marker {
-    color: var(--accent-bright);
+    color: var(--leader);
 }
 
-/* Only items that contain a link light up, so plain text never looks clickable */
-main li:has(a):not(:has(li)):hover {
-    background-color: var(--accent-tint);
+/* Lists directly inside a section are set like a table of contents */
+section > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+section > ul > li {
+    margin: 0;
+    padding: 5px 0;
+    line-height: 1.35;
+}
+
+/* PDF links: title, dots, "PDF". The label appears by itself on any link ending in .pdf */
+section > ul > li > a:only-child[href$=".pdf" i] {
+    display: flex;
+    align-items: last baseline;
+    gap: 10px;
+    text-decoration: none;
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]::before {
+    content: "";
+    order: 1;
+    flex: 1 0 32px;
+    height: 2px;
+    background: radial-gradient(circle, var(--leader) 1px, transparent 1.2px) right center / 9px 2px repeat-x;
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]::after {
+    content: "PDF";
+    order: 2;
+    color: var(--ink-soft);
+    font-size: 0.8em;
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]:hover::before {
+    background-image: radial-gradient(circle, var(--accent) 1px, transparent 1.2px);
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]:hover::after {
+    color: var(--accent-strong);
+}
+
+/* Placeholders such as href="path_to_article1" lead nowhere yet, so they are
+   shown as plain text. They turn into links once you enter a real address. */
+main a[href^="path_to"] {
+    color: var(--ink-soft);
+    font-style: italic;
+    text-decoration: none;
+    pointer-events: none;
 }
 
 
@@ -225,13 +355,7 @@ main li:has(a):not(:has(li)):hover {
 details {
     margin: 12px 0;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    transition: border-color 0.2s;
-}
-
-details:hover,
-details[open] {
-    border-color: #b9d6ea;
+    border-radius: 4px;
 }
 
 summary {
@@ -239,13 +363,11 @@ summary {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 12px 18px;
-    border-radius: 9px;
+    padding: 10px 18px;
     color: var(--ink-strong);
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     list-style: none;
-    transition: background-color 0.2s;
 }
 
 summary::-webkit-details-marker {
@@ -266,7 +388,6 @@ summary::after {
     border-right: 2px solid var(--accent);
     border-bottom: 2px solid var(--accent);
     transform: translateY(-2px) rotate(45deg);
-    transition: transform 0.3s var(--ease);
 }
 
 details[open] > summary::after {
@@ -278,138 +399,90 @@ details > :not(summary) {
     padding: 6px 18px 16px;
 }
 
+details > :is(ul, ol) {
+    padding-left: 42px;
+}
+
 
 /* ==========================================================
    Footer
    ========================================================== */
 footer {
-    background-color: var(--ink);
-    color: #ecf0f1;
-    text-align: center;
-    padding: 28px 20px;
-    width: 100%;
     position: sticky;                        /* Stays at the bottom on short pages */
     top: 100vh;
+    padding: 28px var(--gutter);
+    color: var(--ink-soft);
+    font-size: 1rem;
+    text-align: center;
 }
 
 footer p {
     margin: 0;
-    font-size: 0.9em;
-}
-
-footer a {
-    color: #ffffff;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.35);
-    text-underline-offset: 4px;
-    transition: color 0.2s, text-decoration-color 0.2s;
-}
-
-footer a:hover {
-    color: var(--accent-on-dark);
-    text-decoration-color: currentColor;
 }
 
 
 /* ==========================================================
-   Helpers
-   ========================================================== */
-.text-center {
-    text-align: center;
-}
-
-.bold-gray-text {
-    font-weight: 700;
-    color: var(--ink-soft);
-    margin: 20px 0;
-}
-
-
-/* ==========================================================
-   Motion: skipped for visitors who ask for reduced motion
-   ========================================================== */
-@media (prefers-reduced-motion: no-preference) {
-    main {
-        animation: rise 0.7s var(--ease) both;
-    }
-
-    /* Thin reading-progress bar along the top of the window */
-    @supports (animation-timeline: scroll()) {
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0 0 auto 0;
-            height: 3px;
-            z-index: 10;
-            background-color: var(--accent-bright);
-            transform-origin: left;
-            animation: progress linear both;
-            animation-timeline: scroll(root);
-        }
-    }
-}
-
-@keyframes rise {
-    from { opacity: 0; transform: translateY(20px); }
-}
-
-@keyframes progress {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
-    }
-}
-
-
-/* ==========================================================
-   Phones and print
+   Phones, motion and print
    ========================================================== */
 @media (max-width: 600px) {
+    :root {
+        --gutter: 20px;
+    }
+
     body {
-        font-size: 16px;
+        font-size: 1.125rem;
     }
 
     header {
-        padding: 32px 16px 72px;
+        padding-top: 24px;
     }
 
     .header-image {
-        max-width: 260px;
+        width: min(100%, 320px);
+        margin-bottom: 12px;
     }
 
-    main {
-        width: calc(100% - 20px);
-        margin-bottom: 32px;
+    body > .text-center:has(+ main) {
+        padding-bottom: 32px;
+    }
+
+    section {
+        padding: 32px 0;
+    }
+}
+
+/* Smooth jumps and arrow, only for visitors who have not asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    summary::after {
+        transition: transform 0.2s ease-out;
     }
 }
 
 @media print {
     body,
-    header,
-    footer {
+    main {
         background: none;
         color: #000000;
     }
 
-    body::before {
-        display: none;
+    body {
+        font-size: 12pt;
     }
 
     main {
-        width: 100%;
-        margin: 0;
         padding: 0;
-        box-shadow: none;
+    }
+
+    section {
+        padding: 16pt 0;
+        break-inside: avoid;
+    }
+
+    footer {
+        position: static;
     }
 }
