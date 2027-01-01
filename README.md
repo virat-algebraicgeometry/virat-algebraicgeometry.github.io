@@ -3,12 +3,9 @@
 Welcome to my GitHub-based website! Here, I will be posting my expository writings, articles, and various insights on topics in mathematics, including:
 
 - Algebraic Geometry
-- Category Theory
-- Homological Algebra
-- Homotopical Algebra
 - Spectral Algebraic Geometry
 - Derived Algebraic Geometry
-- Motives and more!
+- Categorical Geometric Langlands
 
 ## Contributing
 
