@@ -1,0 +1,1187 @@
+/* ==========================================================================
+   Virat Chauhan's Math Expository Website
+
+   The look: the yellow cover of a graduate textbook in mathematics, with
+   Bun_G as its title, opening onto white pages set in Computer Modern.
+
+   Contents
+     1.  Theme                  colours, fonts, sizes: start here
+     2.  Typeface
+     3.  Base
+     4.  Page grid
+     5.  Cover                  logo, title, introduction, quote
+     6.  Navigation             used if you switch <nav> back on
+     7.  Sections
+     8.  Text and links
+     9.  Lists
+     10. Lists of writings      title ........ PDF
+     11. Theorems and proofs
+     12. Formulas
+     13. Quotes, notes, abstract
+     14. Tables
+     15. Code
+     16. Figures
+     17. Collapsible blocks
+     18. Buttons                used by scripts.js
+     19. Footer
+     20. Small helpers
+     21. Tablets and phones
+     22. Motion
+     23. High contrast
+     24. Print
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Theme
+   Every colour is written once as light-dark(light version, dark version).
+   Visitors get the version that matches their device. To always stay light,
+   change "light dark" below to "light" and delete the rule "Logo on a dark
+   cover" in part 5.
+   ========================================================================== */
+:root {
+    color-scheme: light dark;
+
+    /* Cover (top of the page and footer).
+       Prefer blue? Use  --cover: light-dark(#cfe0f3, #16202c);
+                         --cover-ink-soft: light-dark(#33475c, #b3c2d1);
+                         --mark: light-dark(#d9e8f8, #24405c);              */
+    --cover:          light-dark(#fccb2f, #211d10);
+    --cover-ink:      light-dark(#17222d, #f6ecd0);
+    --cover-ink-soft: light-dark(#3d3a25, #cdc19c);
+
+    /* Pages */
+    --paper:          light-dark(#ffffff, #14171b);
+    --paper-raised:   light-dark(#f4f5f6, #1d2126);    /* Code, notes, hovered rows */
+    --ink:            light-dark(#27313b, #d3d8dd);
+    --ink-strong:     light-dark(#17222d, #f3f5f7);
+    --ink-soft:       light-dark(#5a6570, #9ba6b0);
+    --rule:           light-dark(#d5d9dd, #333a41);    /* Thin lines */
+    --leader:         light-dark(#98a2ab, #606b75);    /* Dots between title and "PDF" */
+
+    /* Links and highlights */
+    --link:           light-dark(#1b4f9a, #9dc0f5);
+    --link-hover:     light-dark(#0f3267, #cbdffc);
+    --mark:           light-dark(#ffe691, #574711);    /* Highlighter behind hovered links */
+
+    /* Type */
+    --serif: 'CMU Serif', 'Latin Modern Roman', 'Palatino Linotype', Palatino, Georgia, serif;
+    --mono:  'CMU Typewriter Text', 'Latin Modern Mono', ui-monospace, Consolas, Menlo, monospace;
+
+    --text-small: 0.85em;
+    --text-body:  1.25rem;                   /* Computer Modern is light, so it runs large */
+    --text-h3:    1.3rem;
+    --text-h2:    1.625rem;
+    --text-h1:    clamp(2.125rem, 1.35rem + 3.3vw, 3.75rem);
+
+    /* Layout */
+    --page-width:     1080px;
+    --heading-column: 290px;                 /* Left column with the section titles */
+    --column-gap:     48px;
+    --gutter:         32px;                  /* Smallest margin at the window's sides */
+    --measure:        66ch;                  /* Longest line of running text */
+    --logo-width:     560px;
+
+    /* Line weights, after the LaTeX package booktabs */
+    --rule-heavy: 2px;
+    --rule-light: 1px;
+}
+
+/* scripts.js sets one of these, from the visitor's choice or their device */
+:root.light-mode { color-scheme: light; }
+:root.dark-mode  { color-scheme: dark; }
+
+
+/* ==========================================================================
+   2. Typeface: Computer Modern, the face of LaTeX (24-29 KB per file)
+   To host the files yourself, put them next to this stylesheet and shorten
+   each url(...) to the file name.
+   ========================================================================== */
+@font-face {
+    font-family: 'CMU Serif';
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@6.0.1/files/cmu-serif-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'CMU Serif';
+    font-weight: 400 500;
+    font-style: italic;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@6.0.1/files/cmu-serif-latin-500-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'CMU Serif';
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@6.0.1/files/cmu-serif-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'CMU Serif';
+    font-weight: 600 700;
+    font-style: italic;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@6.0.1/files/cmu-serif-latin-700-italic.woff2') format('woff2');
+}
+
+
+/* ==========================================================================
+   3. Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--paper);          /* Shows below the footer on short pages */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--cover);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: 1.55;
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures;
+    overflow-wrap: break-word;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+::selection {
+    background-color: var(--ink-strong);
+    color: var(--paper);
+}
+
+/* Visible outline for keyboard users */
+:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 1px;
+}
+
+header :focus-visible,
+footer :focus-visible {
+    outline-color: var(--cover-ink);
+}
+
+
+/* ==========================================================================
+   4. Page grid
+   Outer margins on both sides, two equal columns between them. The cover uses
+   the columns; the main content and the footer run across the whole window.
+   ========================================================================== */
+body {
+    display: grid;
+    grid-template-columns:
+        minmax(var(--gutter), 1fr)
+        repeat(2, minmax(0, calc(var(--page-width) / 2)))
+        minmax(var(--gutter), 1fr);
+}
+
+body > *       { grid-column: 2 / 4; min-width: 0; }
+body > main,
+body > nav,
+body > footer  { grid-column: 1 / -1; }
+
+/* Keeps introduction and quote side by side, even with <nav> between them */
+body > .text-center { order: 1; }
+body > nav          { order: 2; }
+body > main         { order: 3; }
+body > footer       { order: 4; }
+
+
+/* ==========================================================================
+   5. Cover: logo, title, introduction, quote
+   ========================================================================== */
+header {
+    padding-top: 56px;
+    color: var(--cover-ink);
+}
+
+/* Made for bun_g.svg. The small shift lines up the curl of the B with the text. */
+.header-image {
+    display: block;
+    width: min(100%, var(--logo-width));
+    height: auto;
+    margin: 0 0 44px -6px;
+}
+
+/* Logo on a dark cover: the dark letters turn yellow */
+@media screen and (prefers-color-scheme: dark) {
+    :root:not(.light-mode) .header-image {
+        filter: invert(0.74) sepia(1) saturate(3.4) hue-rotate(1deg);
+    }
+}
+
+:root.dark-mode .header-image {
+    filter: invert(0.74) sepia(1) saturate(3.4) hue-rotate(1deg);
+}
+
+header h1 {
+    margin: 0;
+    font-size: var(--text-h1);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+/* "Back to top" moves the keyboard here; the title needs no outline for that */
+header h1:focus {
+    outline: none;
+}
+
+header p {
+    max-width: var(--measure);
+    margin: 16px 0 0;
+    color: var(--cover-ink-soft);
+}
+
+header a {
+    color: inherit;
+}
+
+/* Introduction on the left, quote on the right */
+body > .text-center {
+    grid-column: 2;
+    padding: 28px calc(var(--column-gap) / 2) 60px 0;
+    color: var(--cover-ink);
+}
+
+body > .text-center ~ .text-center {
+    grid-column: 3;
+    padding-right: 0;
+    padding-left: calc(var(--column-gap) / 2);
+}
+
+.bold-gray-text {
+    margin: 0;
+    color: inherit;
+    text-wrap: balance;
+}
+
+
+/* ==========================================================================
+   6. Navigation
+   Your <nav> is commented out in index.html. Remove the comment marks around
+   it and this bar appears, and stays at the top while scrolling.
+   ========================================================================== */
+body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    overflow-x: auto;
+    padding: 0 max(var(--gutter), (100% - var(--page-width)) / 2);
+    background-color: light-dark(#17222d, #2a3037);
+    scrollbar-width: none;
+}
+
+.navigation {
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navigation li {
+    margin: 0;
+}
+
+.navigation a {
+    display: block;
+    padding: 12px 0 9px;
+    border-bottom: 3px solid transparent;
+    color: #ffffff;
+    font-size: 1.0625rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navigation a:hover {
+    border-bottom-color: currentColor;
+}
+
+.navigation a.active {                       /* Set by scripts.js */
+    border-bottom-color: #fccb2f;
+}
+
+/* Leaves room for the bar when jumping to a section */
+body:has(> nav) :is(section, h2, h3) {
+    scroll-margin-top: 64px;
+}
+
+
+/* ==========================================================================
+   7. Sections
+   A heavy rule above each title and a thin one above its content, like the
+   head of a LaTeX table.
+   ========================================================================== */
+main {
+    padding: 64px max(var(--gutter), (100% - var(--page-width)) / 2) 88px;
+    background-color: var(--paper);
+}
+
+section + section {
+    margin-top: 64px;
+}
+
+section > :last-child {
+    margin-bottom: 0;
+}
+
+h2,
+h3,
+h4 {
+    color: var(--ink-strong);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+h2 { margin: 0 0 14px;       font-size: var(--text-h2); letter-spacing: -0.005em; }
+h3 { margin: 1.8em 0 0.5em;  font-size: var(--text-h3); }
+h4 { margin: 1.5em 0 0.4em;  font-size: 1em; font-style: italic; }
+
+section > h2 {
+    padding-top: 14px;
+    border-top: var(--rule-heavy) solid var(--ink-strong);
+}
+
+/* The § that scripts.js puts beside each title. It shows when the mouse is
+   on the title, or when reached with the keyboard. */
+.section-link {
+    position: absolute;                      /* Takes no room, so titles wrap as before */
+    padding: 0 0.3em;
+    font-weight: 500;
+    text-decoration: none;
+    opacity: 0;
+}
+
+h2:hover .section-link,
+.section-link:focus-visible {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .section-link { display: none; }         /* Phones have no hover */
+}
+
+/* Wide windows: titles in the left column, content in the right one */
+@media (min-width: 900px) {
+    main > section {
+        display: grid;
+        grid-template-columns: var(--heading-column) minmax(0, 1fr);
+        column-gap: var(--column-gap);
+    }
+
+    main > section > * {
+        grid-column: 2;
+    }
+
+    main > section > h2 {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+        margin: 0;
+    }
+
+    main > section > h2 + * {
+        margin-top: 0;
+        padding-top: 16px;
+        border-top: var(--rule-light) solid var(--rule);
+    }
+
+    /* The line runs the full width although the text below it does not */
+    main > section > h2 + p {
+        max-width: none;
+        padding-right: max(0px, 100% - var(--measure));
+    }
+
+    /* Margins add up in a grid instead of overlapping, so keep only one */
+    main > section > :is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+        .definition, .example, .remark, .proof, .note, blockquote, table, pre) {
+        margin-top: 0;
+    }
+
+    main > section > table {
+        justify-self: start;
+    }
+}
+
+
+/* ==========================================================================
+   8. Text and links
+   ========================================================================== */
+main p {
+    max-width: var(--measure);
+    margin: 0 0 1em;
+    text-wrap: pretty;
+}
+
+section > p:has(+ ul) {
+    margin-bottom: 20px;
+}
+
+a {
+    color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+/* A hovered link looks marked with a highlighter */
+main a:hover {
+    background-color: var(--mark);
+    color: var(--link-hover);
+}
+
+strong, b { font-weight: 700; }
+em, i     { font-style: italic; }
+small     { font-size: var(--text-small); }
+
+mark {
+    padding: 0 0.15em;
+    background-color: var(--mark);
+    color: inherit;
+}
+
+sup, sub {
+    font-size: 0.7em;
+    line-height: 0;
+}
+
+abbr[title] {
+    text-decoration: underline dotted 1px;
+    text-underline-offset: 0.2em;
+    cursor: help;
+}
+
+hr {
+    width: 30%;
+    margin: 48px auto;
+    border: 0;
+    border-top: var(--rule-light) solid var(--ink-soft);
+}
+
+
+/* ==========================================================================
+   9. Lists
+   ========================================================================== */
+ul,
+ol {
+    max-width: var(--measure);
+    margin: 0 0 1em;
+    padding-left: 1.6em;
+}
+
+li {
+    margin-bottom: 0.35em;
+}
+
+li::marker {
+    color: var(--ink-soft);
+}
+
+li > :is(ul, ol) {
+    margin: 0.35em 0 0;
+}
+
+/* <ol class="roman"> numbers its items (i), (ii), (iii), as in theorems */
+@counter-style roman-parentheses {
+    system: extends lower-roman;
+    prefix: "(";
+    suffix: ") ";
+}
+
+ol.roman {
+    padding-left: 2.4em;
+    list-style: roman-parentheses;
+}
+
+dt { color: var(--ink-strong); font-weight: 700; }
+dd { max-width: var(--measure); margin: 0 0 0.8em 1.6em; }
+
+
+/* ==========================================================================
+   10. Lists of writings
+   A list placed directly in a section is set like a table of contents. Links
+   ending in .pdf get the dots and the word "PDF" by themselves.
+   ========================================================================== */
+section > ul {
+    max-width: none;
+    padding: 0;
+    list-style: none;
+}
+
+section > ul > li {
+    margin: 0;
+    padding: 7px 0;
+    line-height: 1.35;
+}
+
+section > ul > li > a:only-child[href$=".pdf" i] {
+    display: flex;
+    align-items: last baseline;
+    gap: 12px;
+    text-decoration: none;
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]::before {
+    content: "";
+    order: 1;
+    flex: 1 0 32px;
+    height: 2px;
+    background: radial-gradient(circle, var(--leader) 1px, transparent 1.2px) right center / 9px 2px repeat-x;
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]::after {
+    content: "PDF";
+    order: 2;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+}
+
+/* The highlighter reaches a little beyond the text on both sides */
+section > ul > li > a:only-child[href$=".pdf" i]:hover {
+    box-shadow: -8px 0 var(--mark), 8px 0 var(--mark);
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]:hover::before {
+    background-image: radial-gradient(circle, var(--link-hover) 1px, transparent 1.2px);
+}
+
+section > ul > li > a:only-child[href$=".pdf" i]:hover::after {
+    color: var(--link-hover);
+}
+
+/* Placeholders such as href="path_to_article1" lead nowhere yet, so they look
+   like plain text. They turn into links once you enter a real address. */
+main a[href^="path_to"] {
+    color: var(--ink-soft);
+    font-style: italic;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   11. Theorems and proofs
+   Numbered automatically, in one sequence per page:
+
+     <div class="theorem" data-title="Grothendieck-Riemann-Roch">
+         <p>Let f : X -> Y be a proper morphism ...</p>
+     </div>
+     <div class="proof"><p>...</p></div>
+
+   Classes: theorem, proposition, lemma, corollary, conjecture (italic text),
+            definition, example, remark (upright text), proof.
+   data-title is optional. Add class "unnumbered" to leave out the number.
+   ========================================================================== */
+body {
+    counter-reset: statement;
+}
+
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark, .proof) {
+    max-width: var(--measure);
+    margin: 1.4em 0;
+}
+
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark):not(.unnumbered) {
+    counter-increment: statement;
+}
+
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture) {
+    font-style: italic;
+}
+
+/* Inside italic statements, emphasis turns upright, as in LaTeX */
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture) :is(em, i) {
+    font-style: normal;
+}
+
+.theorem     { --name: "Theorem"; }
+.proposition { --name: "Proposition"; }
+.lemma       { --name: "Lemma"; }
+.corollary   { --name: "Corollary"; }
+.conjecture  { --name: "Conjecture"; }
+.definition  { --name: "Definition"; }
+.example     { --name: "Example"; }
+.remark      { --name: "Remark"; }
+
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark)::before {
+    content: var(--name) " " counter(statement) ". ";
+    color: var(--ink-strong);
+    font-style: normal;
+    font-weight: 700;
+}
+
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark)[data-title]::before {
+    content: var(--name) " " counter(statement) " (" attr(data-title) "). ";
+}
+
+.unnumbered:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark)::before {
+    content: var(--name) ". ";
+}
+
+.unnumbered[data-title]:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark)::before {
+    content: var(--name) " (" attr(data-title) "). ";
+}
+
+.proof::before {
+    content: "Proof. ";
+    font-style: italic;
+}
+
+/* The name and the first paragraph share a line */
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark, .proof) > p:first-child {
+    display: inline;
+}
+
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark, .proof) > p:first-child + * {
+    margin-top: 0.8em;
+}
+
+:is(.theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark, .proof) > :last-child {
+    margin-bottom: 0;
+}
+
+/* End-of-proof box */
+.proof::after {
+    content: "";
+    display: block;
+    width: 0.6em;
+    height: 0.6em;
+    margin: -1.05em -1.4em 0.45em auto;
+    border: 1px solid var(--ink-strong);
+}
+
+.proof {
+    padding-right: 1.4em;
+}
+
+
+/* ==========================================================================
+   12. Formulas (MathJax or KaTeX, should you add one of them)
+   Long formulas scroll sideways instead of widening the page.
+   ========================================================================== */
+mjx-container[display="true"],
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    margin: 1.1em 0;
+    padding: 2px 0;
+}
+
+math[display="block"] {
+    overflow-x: auto;
+    margin: 1.1em 0;
+}
+
+
+/* ==========================================================================
+   13. Quotes, notes, abstract
+   ========================================================================== */
+blockquote {
+    max-width: 58ch;
+    margin: 1.6em 0;
+    padding-left: 1.6em;
+    font-style: italic;
+}
+
+blockquote :is(cite, footer) {
+    display: block;
+    position: static;
+    padding: 0;
+    margin-top: 0.4em;
+    color: var(--ink-soft);
+    font-size: 1em;
+    font-style: normal;
+    text-align: left;
+}
+
+/* <div class="note">...</div> for announcements and corrections */
+.note {
+    max-width: var(--measure);
+    margin: 1.4em 0;
+    padding: 14px 18px;
+    background-color: var(--mark);
+    color: var(--ink-strong);
+}
+
+.note > :last-child {
+    margin-bottom: 0;
+}
+
+/* <div class="abstract">...</div>, narrower and smaller, as in an article */
+.abstract {
+    max-width: 56ch;
+    margin: 1.6em auto;
+    font-size: 0.92em;
+}
+
+.abstract::before {
+    content: "Abstract";
+    display: block;
+    margin-bottom: 0.4em;
+    color: var(--ink-strong);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ==========================================================================
+   14. Tables, in the style of booktabs
+   Wrap a wide table in <div class="table-scroll"> so that it can scroll.
+   ========================================================================== */
+table {
+    margin: 1.4em 0;
+    border-collapse: collapse;
+    border-top: var(--rule-heavy) solid var(--ink-strong);
+    border-bottom: var(--rule-heavy) solid var(--ink-strong);
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.35;
+}
+
+caption {
+    padding-bottom: 10px;
+    color: var(--ink-soft);
+    text-align: left;
+}
+
+th,
+td {
+    padding: 7px 28px 7px 0;
+    text-align: left;
+    vertical-align: baseline;
+}
+
+:is(th, td):last-child {
+    padding-right: 0;
+}
+
+thead th {
+    border-bottom: var(--rule-light) solid var(--ink-strong);
+    color: var(--ink-strong);
+}
+
+tbody tr:first-child > * { padding-top: 11px; }
+tbody tr:last-child > *  { padding-bottom: 11px; }
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+
+/* ==========================================================================
+   15. Code
+   ========================================================================== */
+code,
+kbd,
+samp,
+pre {
+    font-family: var(--mono);
+    font-size: 0.86em;
+}
+
+:not(pre) > code {
+    padding: 0.1em 0.3em;
+    background-color: var(--paper-raised);
+}
+
+pre {
+    overflow-x: auto;
+    margin: 1.4em 0;
+    padding: 16px 20px;
+    background-color: var(--paper-raised);
+    line-height: 1.5;
+    tab-size: 4;
+}
+
+pre code {
+    font-size: 1em;
+}
+
+kbd {
+    padding: 0.05em 0.4em;
+    border: 1px solid var(--leader);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+}
+
+
+/* ==========================================================================
+   16. Figures
+   Diagrams drawn in black can take class="ink": they turn light in dark mode.
+   ========================================================================== */
+figure {
+    margin: 2em 0;
+}
+
+figure img {
+    display: block;
+    margin: 0 auto;
+}
+
+figcaption {
+    max-width: 56ch;
+    margin: 12px auto 0;
+    color: var(--ink-soft);
+    font-size: 0.92em;
+    text-align: center;
+    text-wrap: balance;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root:not(.light-mode) img.ink { filter: invert(1) hue-rotate(180deg); }
+}
+
+:root.dark-mode img.ink { filter: invert(1) hue-rotate(180deg); }
+
+
+/* ==========================================================================
+   17. Collapsible blocks, for example for solutions:
+       <details><summary>Solution</summary> ... </details>
+   ========================================================================== */
+details {
+    max-width: var(--measure);
+    margin: 1.2em 0;
+    border-top: var(--rule-light) solid var(--rule);
+    border-bottom: var(--rule-light) solid var(--rule);
+}
+
+details + details {
+    margin-top: calc(-1.2em - 1px);
+}
+
+summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    color: var(--ink-strong);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Triangle: points right when closed, down when open */
+summary::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 12px;
+    background-color: var(--link);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+summary:hover {
+    background-color: var(--mark);
+}
+
+details > :not(summary) {
+    margin-left: 24px;
+}
+
+
+/* ==========================================================================
+   18. Buttons
+   scripts.js adds a light/dark button and a "back to top" button. It is
+   loaded in the <head> of index.html.
+   ========================================================================== */
+.icon-button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.icon-button svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: max(20px, (100% - var(--page-width)) / 2);
+    color: var(--cover-ink);
+}
+
+.theme-toggle:hover {
+    background-color: var(--cover-ink);
+    color: var(--cover);
+}
+
+/* Shows the version you would switch to */
+.icon-sun                        { display: none; }
+:root.dark-mode .icon-sun        { display: block; }
+:root.dark-mode .icon-moon       { display: none; }
+
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    visibility: hidden;
+    border-color: var(--ink-strong);
+    background-color: var(--paper);
+    color: var(--ink-strong);
+    opacity: 0;
+}
+
+.back-to-top.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.back-to-top:hover {
+    background-color: var(--ink-strong);
+    color: var(--paper);
+}
+
+
+/* ==========================================================================
+   19. Footer: the back cover
+   ========================================================================== */
+body > footer {
+    padding: 32px max(var(--gutter), (100% - var(--page-width)) / 2);
+    color: var(--cover-ink);
+    font-size: 1.0625rem;
+}
+
+body > footer p {
+    margin: 0;
+}
+
+body > footer a {
+    color: inherit;
+}
+
+
+/* ==========================================================================
+   20. Small helpers
+   ========================================================================== */
+main .text-center { text-align: center; }
+main .text-center p { margin-inline: auto; }
+
+/* Text for screen readers only */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   21. Tablets and phones
+   ========================================================================== */
+@media (max-width: 899px) {
+    :root {
+        --logo-width: 460px;
+    }
+
+    header {
+        padding-top: 44px;
+    }
+
+    .header-image {
+        margin-bottom: 36px;
+    }
+
+    main {
+        padding-top: 48px;
+        padding-bottom: 64px;
+    }
+
+    section + section {
+        margin-top: 52px;
+    }
+}
+
+@media (max-width: 700px) {
+    /* Introduction above the quote */
+    body > .text-center,
+    body > .text-center ~ .text-center {
+        grid-column: 2 / 4;
+        padding: 20px 0 0;
+    }
+
+    body > .text-center ~ .text-center {
+        padding: 14px 0 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --gutter: 22px;
+        --text-body: 1.125rem;
+        --text-h2: 1.4375rem;
+        --text-h3: 1.1875rem;
+        --logo-width: 300px;
+    }
+
+    header {
+        padding-top: 32px;
+    }
+
+    .header-image {
+        margin: 0 0 28px -3px;
+    }
+
+    .navigation {
+        gap: 24px;
+    }
+
+    section > ul > li {
+        padding: 9px 0;                      /* Easier to hit with a thumb */
+    }
+
+    th,
+    td {
+        padding-right: 18px;
+    }
+
+    pre {
+        padding: 14px;
+    }
+}
+
+
+/* ==========================================================================
+   22. Motion, only for visitors who have not asked for less of it
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    summary::before {
+        transition: transform 0.15s ease-out;
+    }
+
+    .back-to-top {
+        transition: opacity 0.2s, visibility 0.2s;
+    }
+}
+
+
+/* ==========================================================================
+   23. High contrast (Windows) replaces all colours, so restore what would vanish
+   ========================================================================== */
+@media (forced-colors: active) {
+    summary::before {
+        background-color: CanvasText;
+        forced-color-adjust: none;
+    }
+
+    .note {
+        border: 1px solid CanvasText;
+    }
+}
+
+
+/* ==========================================================================
+   24. Print: black on white, no cover colour, nothing cut in half
+   ========================================================================== */
+@media print {
+    :root,
+    :root.dark-mode {
+        color-scheme: light;
+        --cover: #ffffff;
+        --cover-ink: #000000;
+        --cover-ink-soft: #000000;
+        --ink: #000000;
+        --gutter: 0px;
+        --text-body: 11pt;
+        --text-h1: 24pt;
+        --text-h2: 14pt;
+        --logo-width: 7cm;
+    }
+
+    :root.dark-mode .header-image {
+        filter: none;
+    }
+
+    body > nav,
+    .section-link,
+    .icon-button {
+        display: none;
+    }
+
+    header {
+        padding-top: 0;
+    }
+
+    main {
+        padding-block: 0;
+    }
+
+    section + section {
+        margin-top: 24pt;
+    }
+
+    h2, h3, h4 {
+        break-after: avoid;
+    }
+
+    li, figure, table, pre,
+    .theorem, .proposition, .lemma, .corollary, .conjecture,
+    .definition, .example, .remark {
+        break-inside: avoid;
+    }
+
+    a {
+        color: inherit;
+    }
+}
